@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MySpace</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0a1226;color:#f4f7ff;font-family:"Segoe UI",system-ui,sans-serif;line-height:1.5}
+a{text-decoration:none;color:inherit}
+#sidebar{position:fixed;inset:0 auto 0 0;width:242px;padding:28px 22px;background:linear-gradient(#111b36,#142d5d);border-right:1px solid #22365f;display:flex;flex-direction:column;overflow-y:auto}
+.logo{font-size:27px;font-weight:800}.logo span{color:#168bff}
+.account{margin:36px 0 40px;display:block}
+.avatar{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font-size:22px;font-weight:700;background:linear-gradient(135deg,#0a84ff,#00c6f5);box-shadow:0 0 20px #0a84ff66;margin-bottom:18px}
+.muted,.account small{color:#94add6}
+.account b,.account small{display:block}
+.label{font-size:11px;font-weight:700;letter-spacing:2px;color:#7699d4;margin-bottom:14px}
+nav a{display:block;padding:11px 14px;margin-bottom:8px;border-radius:10px;color:#d3def5;transition:.2s}
+nav a:hover{background:#ffffff12;transform:translateX(3px)}
+nav a.active{background:linear-gradient(90deg,#2563eb,#087ce8);color:#fff;box-shadow:0 6px 18px #087ce855}
+.brand{margin-top:auto;padding-top:24px;color:#94add6;font-size:13px}
+main{margin-left:242px;padding:32px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:36px}
+h1{font-size:28px}h2{font-size:22px;margin:32px 0 18px}
+.date{background:#152448;border:1px solid #25406f;border-radius:12px;padding:14px;color:#a9c4f5;font-size:13px;white-space:nowrap}
+.hero{position:relative;border:1px solid #2865c9;border-radius:22px;padding:44px 40px;background:linear-gradient(110deg,#153f98,#0759d6 55%,#113a92);box-shadow:0 18px 40px #0005}
+.hero.sub{background:linear-gradient(110deg,#163e80,#1757ad 55%,#263d8d)}
+.hero h3{font-size:clamp(28px,3.4vw,37px);line-height:1.3;margin:14px 0}
+.hero p{max-width:580px;color:#dbe8ff}
+.hero .label{color:#8fd0ff}
+.hero.home::after{content:"✦";position:absolute;right:52px;top:30px;font-size:110px;color:#ffffff22}
+.btn{display:inline-block;border:0;cursor:pointer;font:600 14px inherit;font-family:inherit;color:#fff;padding:12px 20px;border-radius:10px;background:linear-gradient(90deg,#a78bfa,#00bcff);transition:.2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px #00bcff44}
+.hero .btn{margin-top:24px}
+.btn.small{padding:6px 12px;font-size:13px;background:#24427a}
+.btn.danger{background:#8d2942}
+.cards,.files{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.files{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));margin-top:16px}
+.card,.panel,.file{background:linear-gradient(135deg,#1b2f59,#132347);border:1px solid #29426f;border-radius:16px;padding:24px;transition:.2s}
+.card:hover,.file:hover{transform:translateY(-4px);border-color:#3b82f6}
+.card .icon{font-size:30px}.card strong{display:block;font-size:30px;margin-top:12px}.card span{color:#b5c8ec}.card em{display:block;margin-top:14px;font-style:normal;color:#55adff;font-size:14px}
+.panel{background:#121f3c;margin-top:28px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.drop{border:2px dashed #3d5f9c;border-radius:16px;padding:30px;text-align:center;background:#0d1832;transition:.2s}
+.drop:hover,.drop.over{border-color:#00bcff;background:#122650}
+.drop .up{font-size:38px;color:#4fc3ff}
+.drop p{margin:4px 0;color:#b5c8ec}
+.file{padding:18px}.file .icon{font-size:30px}.file b{display:block;overflow-wrap:anywhere}.file small{display:block;color:#94add6;margin:4px 0 12px}
+.file .chips{gap:6px}
+.empty{color:#94add6;text-align:center;padding:18px}
+input[type=text]{background:#0a1226;border:1px solid #35548c;border-radius:10px;color:#fff;padding:11px;font:inherit}
+footer{text-align:center;color:#6682b3;font-size:13px;margin-top:48px}
+#toast{position:fixed;right:20px;bottom:20px;background:#1d4ed8;padding:12px 18px;border-radius:10px;opacity:0;pointer-events:none;transition:.3s;max-width:320px}
+#toast.show{opacity:1}
+:focus-visible{outline:2px solid #00bcff;outline-offset:2px}
+@media(max-width:760px){
+#sidebar{position:static;width:auto}.account{margin:16px 0}.avatar,.brand,.label.menu{display:none}
+nav{display:flex;flex-wrap:wrap;gap:6px}nav a{margin:0}
+main{margin:0;padding:18px}.hero{padding:28px 22px}header{flex-wrap:wrap}}
+h1,h2,h3,p{margin:0}
+.box{height:100%;background:#121f3c;border:1px solid #29426f;border-radius:14px;padding:14px}
+.box .drop{padding:12px;font-size:13px;border-radius:10px}
+.box .file{padding:10px;margin-top:8px}
+.box .file .icon{display:none}
+.form-control{background:#0a1226;border-color:#35548c}
+</style>
+</head>
+<body>
+  <aside id="sidebar"></aside>
+  <main id="main"><p>Loading…</p></main>
+  <div id="toast" role="status"></div>
+  <script>
+// IndexedDB wrapper: "files" holds uploads, "settings" holds the account name.
+const dbReady = new Promise((resolve, reject) => {
+  const req = indexedDB.open('MySpaceDB', 1);
+  req.onupgradeneeded = () => {
+    req.result.createObjectStore('files', { keyPath: 'id', autoIncrement: true });
+    req.result.createObjectStore('settings');
+  };
+  req.onsuccess = () => resolve(req.result);
+  req.onerror = () => reject(req.error);
+});
+
+async function run(store, mode, action) {
+  const db = await dbReady;
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(store, mode);
+    const req = action(tx.objectStore(store));
+    tx.oncomplete = () => resolve(req.result);
+    tx.onabort = tx.onerror = () => reject(tx.error);
+  });
+}
+
+const DB = {
+  all: () => run('files', 'readonly', s => s.getAll()),
+  add: rec => run('files', 'readwrite', s => s.add(rec)),
+  update: rec => run('files', 'readwrite', s => s.put(rec)),
+  remove: id => run('files', 'readwrite', s => s.delete(id)),
+  getCats: () => run('settings', 'readonly', s => s.get('cats')),
+  setCats: c => run('settings', 'readwrite', s => s.put(c, 'cats')),
+  getName: () => run('settings', 'readonly', s => s.get('name')),
+  setName: n => run('settings', 'readwrite', s => s.put(n, 'name'))
+};
+
+const PAGES = ['index', 'private', 'education', 'career', 'account'];
+const currentPage = () => PAGES.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'index';
+let page = currentPage();
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+
+const SECTIONS = {
+  private: { title: 'Private Files', icon: '🔒', heading: 'My Private Vault.', text: 'Keep your photos, identity cards and personal documents together.',
+    cats: ['Personal Photos'] },
+  education: { title: 'Education', icon: '🎓', heading: 'My Learning Space.', text: 'Organize your programming files, study materials and certificates.',
+    cats: ['Java'] },
+  career: { title: 'Career', icon: '💼', heading: 'My Career Journey.', text: 'Store your resume, receipts, certificates and internship records.',
+    cats: ['Resume'] }
+};
+
+let files = [], userName = '', custom = {};
+
+// Default box + boxes you added + any box that already holds files.
+const catsOf = key => [...new Set([...SECTIONS[key].cats, ...(custom[key] || []), ...files.filter(f => f.section === key).map(f => f.category)])];
+const channel = 'BroadcastChannel' in window ? new BroadcastChannel('myspace') : null;
+
+function toast(msg) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+const size = b => {
+  const i = b ? Math.min(Math.floor(Math.log(b) / Math.log(1024)), 3) : 0;
+  return `${+(b / 1024 ** i).toFixed(1)} ${['B', 'KB', 'MB', 'GB'][i]}`;
+};
+const ext = name => name.includes('.') ? name.split('.').pop().toLowerCase() : 'file';
+const icon = e => /^(jpe?g|png|gif|webp|bmp|svg)$/.test(e) ? '🖼️' : e === 'pdf' ? '📕' : /^docx?$/.test(e) ? '📘' : /^pptx?$/.test(e) ? '📙' : '📄';
+
+// Only these types are opened in the browser. HTML and SVG are never run.
+const VIEWABLE = { pdf: 'application/pdf', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', webp: 'image/webp', bmp: 'image/bmp', mp4: 'video/mp4', mp3: 'audio/mpeg' };
+['txt', 'csv', 'md', 'java', 'py', 'sql', 'c', 'cpp', 'js', 'css', 'html', 'json'].forEach(e => VIEWABLE[e] = 'text/plain;charset=utf-8');
+
+function sidebar() {
+  const link = (id, href, label) => `<a href="${href}" class="${page === id ? 'active' : ''}">${label}</a>`;
+  $('#sidebar').innerHTML = `
+    <a class="logo" href="#index">My<span>Space</span> ✦</a>
+    <a class="account" href="#account"><div class="avatar">${esc((userName || 'M')[0].toUpperCase())}</div>
+      <b>My Account</b><small>${esc(userName || 'Your personal digital space')}</small></a>
+    <div class="label menu">MAIN MENU</div>
+    <nav>${link('index', '#index', '🏠 Dashboard')}
+      ${Object.entries(SECTIONS).map(([k, s]) => link(k, '#' + k, `${s.icon} ${s.title}`)).join('')}</nav>
+    <div class="brand">✦ MYSPACE<br>Your world. Your space.</div>`;
+}
+
+const head = (title, sub) => `<header><div><h1>${title}</h1><div class="muted">${sub}</div></div>
+  <div class="date">${new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</div></header>`;
+const count = section => files.filter(f => f.section === section).length;
+
+function dashboard() {
+  return head('My Dashboard ✨', userName ? `Welcome, ${esc(userName)}, to your personal digital world` : 'Welcome to your personal digital world') + `
+  <section class="hero home"><div class="label">YOUR PERSONAL DIGITAL WORLD</div>
+    <h3>Everything You Need.<br>One Personal Space.</h3>
+    <p>Keep your important documents, personal photos, educational files and career records in one beautiful digital space.</p>
+    <button class="btn" data-explore>Explore Your Space →</button></section>
+  <h2 id="overview">Your Overview</h2>
+  <p class="muted" style="margin:-10px 0 16px">Total uploaded files: <b>${files.length}</b></p>
+  <div class="cards">${Object.entries(SECTIONS).map(([k, s]) => `
+    <a class="card" href="#${k}"><div class="icon">${s.icon}</div><strong>${count(k)}</strong><span>${s.title === 'Private Files' ? s.title : s.title + ' Files'}</span><em>View files →</em></a>`).join('')}</div>
+  <div class="panel"><div><div class="label">A LITTLE REMINDER</div><h3>Everything has its own place.</h3>
+    <p class="muted">Organize your memories, learning and achievements with MySpace.</p></div><span style="font-size:40px">☁️</span></div>`;
+}
+
+function sectionPage() {
+  const s = SECTIONS[page];
+  const banner = page === 'education' ? `<div class="panel"><div><h3>Upload Study Files</h3>
+    <p class="muted">HTML, CSS, JavaScript, Python, notes and certificates. Saved in the first box.</p></div>
+    <button class="btn" data-pick="0">+ Upload Files</button></div>` : '';
+  return head(`${s.title} ${s.icon}`, `${count(page)} file(s) in this section`) +
+    `<section class="hero sub"><h3>${s.heading}</h3><p>${s.text}</p></section>${banner}` +
+    `<div class="row row-cols-1 row-cols-lg-2 row-cols-xxl-3 g-3 mt-2">${catsOf(page).map(box).join('')}
+      <div class="col"><div class="box">
+        <button class="btn w-100" data-open>+ Add new</button>
+        <div class="input-group mt-2 d-none" id="addForm">
+          <input class="form-control" id="newCat" maxlength="40" placeholder="Name, e.g. Voter ID">
+          <button class="btn" data-add>Add</button></div>
+      </div></div></div>`;
+}
+
+function box(cat, i) {
+  const list = files.filter(f => f.section === page && f.category === cat);
+  const removable = !list.length && (custom[page] || []).includes(cat);
+  return `<div class="col"><div class="box">
+    <div class="d-flex justify-content-between gap-2 mb-2"><b>${esc(cat)} (${list.length})</b>
+      ${removable ? `<button class="btn-close" aria-label="Remove box" data-remove="${i}"></button>` : ''}</div>
+    <div class="drop" data-i="${i}"><p>⬆ Drag &amp; Drop your files here</p><p>or</p>
+      <button class="btn small" data-pick="${i}">Choose Files</button><input type="file" multiple hidden></div>
+    ${list.map(card).join('')}</div></div>`;
+}
+
+const card = f => `<article class="file"><div class="icon">${icon(ext(f.name))}</div><b>${esc(f.name)}</b>
+  <small>${esc(ext(f.name).toUpperCase())} · ${size(f.size)}</small>
+  <div class="chips">${['view', 'download', 'rename', 'delete'].map(a => `<button class="btn small ${a === 'delete' ? 'danger' : ''}" data-act="${a}" data-id="${f.id}">${a[0].toUpperCase() + a.slice(1)}</button>`).join('')}</div></article>`;
+
+function accountPage() {
+  return head('My Account', 'Your name and storage') + `
+  <div class="panel"><label for="name">Your name</label><input type="text" id="name" maxlength="30" value="${esc(userName)}">
+    <button class="btn" data-save>Save name</button></div>
+  <div class="panel"><div><h3>Storage</h3><p class="muted">${files.length} file(s), ${size(files.reduce((n, f) => n + f.size, 0))} saved in this browser.</p></div></div>
+  <div class="panel"><div><h3>Backup</h3><p class="muted">Save a copy of all files to your computer, and restore it any time.</p></div>
+    <div class="chips"><button class="btn" data-backup>Download backup</button>
+    <label class="btn">Restore backup<input type="file" id="restore" accept=".json" hidden></label></div></div>
+  <div class="panel"><p class="muted">Files are not encrypted or password protected. Anyone using this browser profile can open them. Keep a backup of important originals.</p></div>`;
+}
+
+async function render() {
+  [files, userName, custom] = await Promise.all([DB.all(), DB.getName(), DB.getCats()]);
+  custom = custom || {};
+  userName = userName || '';
+  sidebar();
+  const body = page === 'index' ? dashboard() : page === 'account' ? accountPage() : sectionPage();
+  $('#main').innerHTML = body + `<footer>MySpace © ${new Date().getFullYear()} | Your Personal Digital Vault</footer>`;
+}
+
+const changed = async () => { await render(); channel?.postMessage('changed'); };
+
+async function upload(list, i) {
+  const section = page;
+  const category = catsOf(section)[i];
+  let saved = 0;
+  try {
+    navigator.storage?.persist?.();
+    for (const file of list) {
+      await DB.add({ section, category, name: file.name, size: file.size, blob: file, added: Date.now() });
+      saved++;
+    }
+    toast(`Uploaded ${saved} file(s) to ${category}`);
+  } catch (err) {
+    toast(`Saved ${saved} of ${list.length}. The rest failed: browser storage may be full.`);
+  }
+  await changed();
+}
+
+document.addEventListener('click', async e => {
+  const t = e.target.closest('button');
+  if (!t) return;
+  if ('explore' in t.dataset) return $('#overview').scrollIntoView({ behavior: 'smooth' });
+  if (t.dataset.pick) document.querySelector(`.drop[data-i="${t.dataset.pick}"] input`).click();
+  if ('open' in t.dataset) {
+    $('#addForm').classList.remove('d-none');
+    $('#newCat').focus();
+  }
+  if ('add' in t.dataset) {
+    const name = $('#newCat').value.trim();
+    if (!name) return toast('Type a name first');
+    if (catsOf(page).some(c => c.toLowerCase() === name.toLowerCase())) return toast('That name already exists');
+    await DB.setCats({ ...custom, [page]: [...(custom[page] || []), name] });
+    await changed();
+    return toast(`${name} added`);
+  }
+  if (t.dataset.remove) {
+    const name = catsOf(page)[t.dataset.remove];
+    await DB.setCats({ ...custom, [page]: custom[page].filter(c => c !== name) });
+    return changed();
+  }
+  if ('backup' in t.dataset) return backup();
+  if ('save' in t.dataset) {
+    await DB.setName($('#name').value.trim());
+    await changed();
+    toast('Name saved');
+  }
+  const f = files.find(x => x.id === Number(t.dataset.id));
+  if (!f) return;
+  const act = t.dataset.act;
+  if (act === 'delete') {
+    if (!confirm(`Delete "${f.name}"? This cannot be undone.`)) return;
+    await DB.remove(f.id);
+    await changed();
+    return toast('File deleted');
+  }
+  if (act === 'rename') {
+    // The extension is kept so the file still opens correctly.
+    const dot = f.name.lastIndexOf('.');
+    const suffix = dot > 0 ? f.name.slice(dot) : '';
+    const base = prompt('New file name:', dot > 0 ? f.name.slice(0, dot) : f.name)?.trim();
+    if (!base) return;
+    if (/[\\/:*?"<>|]/.test(base)) return toast('A file name cannot contain \\ / : * ? " < > |');
+    await DB.update({ ...f, name: base + suffix });
+    await changed();
+    return toast('File renamed');
+  }
+  const type = VIEWABLE[ext(f.name)];
+  if (act === 'view' && !type) return toast('The browser cannot preview this type. Use Download.');
+  const url = URL.createObjectURL(act === 'view' ? new Blob([f.blob], { type }) : f.blob);
+  const a = document.createElement('a');
+  a.href = url;
+  if (act === 'view') { a.target = '_blank'; a.rel = 'noopener'; } else a.download = f.name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+});
+
+const toDataURL = blob => new Promise((resolve, reject) => {
+  const r = new FileReader();
+  r.onload = () => resolve(r.result);
+  r.onerror = () => reject(r.error);
+  r.readAsDataURL(blob);
+});
+
+async function backup() {
+  try {
+    const items = [];
+    for (const { id, blob, ...f } of files) items.push({ ...f, data: await toDataURL(blob) });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify({ custom, items })], { type: 'application/json' }));
+    a.download = 'MySpace-backup.json';
+    a.click();
+  } catch {
+    toast('Backup failed. The files may be too large.');
+  }
+}
+
+async function restore(file) {
+  try {
+    const saved = JSON.parse(await file.text());
+    for (const { data, ...f } of saved.items) {
+      if (files.some(x => ['section', 'category', 'name', 'size'].every(k => x[k] === f[k]))) continue;
+      await DB.add({ ...f, blob: await (await fetch(data)).blob() });
+    }
+    const merged = { ...custom };
+    for (const k in saved.custom) merged[k] = [...new Set([...(merged[k] || []), ...saved.custom[k]])];
+    await DB.setCats(merged);
+    toast('Backup restored');
+  } catch {
+    toast('Could not restore this backup file');
+  }
+  await changed();
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target.id === 'newCat') $('[data-add]').click();
+});
+
+document.addEventListener('change', e => {
+  if (e.target.id === 'restore') return restore(e.target.files[0]);
+  if (e.target.type === 'file' && e.target.files.length)
+    upload([...e.target.files], e.target.closest('.drop').dataset.i);
+});
+
+// Prevent the browser from opening a file dropped outside a box.
+['dragover', 'dragleave', 'drop'].forEach(type => document.addEventListener(type, e => {
+  e.preventDefault();
+  const box = e.target.closest?.('.drop');
+  if (!box) return;
+  box.classList.toggle('over', type === 'dragover');
+  if (type === 'drop' && e.dataTransfer.files.length) upload([...e.dataTransfer.files], box.dataset.i);
+}));
+
+if (channel) channel.onmessage = render;
+window.addEventListener('hashchange', async () => {
+  page = currentPage();
+  await render();
+  window.scrollTo(0, 0);
+});
+window.addEventListener('pageshow', e => e.persisted && render());
+render().catch(() => $('#main').textContent = 'Could not open browser storage. Use a normal (not private) window and reload the page.');
+</script>
+</body>
+</html>
